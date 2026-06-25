@@ -1,0 +1,56 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Pharmaceutical product with stock details.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "formula": { "type": "string" },
+        "hsnCode": { "type": "string" },
+        "mrp": { "type": "number" },
+        "ptr": { "type": "number", "description": "Rate to retailer" },
+        "gstPercent": { "type": "number", "enum": [5, 12, 18] },
+        "packing": { "type": "string" },
+        "batch": { "type": "string" },
+        "quantity": { "type": "number" },
+        "expiryDate": { "type": "string", "format": "date" },
+        "adminId": { "type": "string", "description": "Link to the manager who controls this inventory" },
+        "image": { "type": "string" }
+      }
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Retailer purchase record.",
+      "type": "object",
+      "properties": {
+        "retailerId": { "type": "string" },
+        "retailerName": { "type": "string" },
+        "adminId": { "type": "string", "description": "Manager responsible for this retailer" },
+        "status": { "type": "string", "enum": ["Pending", "Approved", "Dispatched"] },
+        "grandTotal": { "type": "number" },
+        "items": { "type": "array" }
+      }
+    },
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Hierarchical IAM profile.",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["SUPER_ADMIN", "ADMIN", "SALESMAN", "RETAILER"] },
+        "adminId": { "type": "string", "description": "Owner ID for Admin, Manager ID for Retailer" },
+        "status": { "type": "string", "enum": ["Active", "Inactive"] }
+      }
+    }
+  },
+  "auth": {
+    "providers": ["password"]
+  },
+  "firestore": {
+    "/products/{productId}": { "schema": "Product", "description": "Manager's stock catalogue" },
+    "/orders/{orderId}": { "schema": "Order", "description": "Transactions" },
+    "/users/{userId}": { "schema": "UserProfile", "description": "IAM Hierarchy" }
+  }
+}

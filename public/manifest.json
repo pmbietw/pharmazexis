@@ -1,0 +1,23 @@
+
+{
+  "name": "Zexiss Pharmos ERP",
+  "short_name": "Zexiss",
+  "description": "Pharmaceutical Management Suite",
+  "start_url": "/admin",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#3052E5",
+  "icons": [
+    {
+      "src": "https://picsum.photos/seed/icon/192/192",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://picsum.photos/seed/icon/512/512",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "placeholderImages": [
+    {
+      "id": "product-medicine-1",
+      "description": "Pharmaceutical Medicine Bottle",
+      "imageUrl": "https://picsum.photos/seed/med1/400/300",
+      "imageHint": "medicine bottle"
+    },
+    {
+      "id": "product-medicine-2",
+      "description": "Blister Pack Tablets",
+      "imageUrl": "https://picsum.photos/seed/med2/400/300",
+      "imageHint": "tablets pack"
+    },
+    {
+      "id": "product-medicine-3",
+      "description": "Capsules Scattered",
+      "imageUrl": "https://picsum.photos/seed/med3/400/300",
+      "imageHint": "medical capsules"
+    },
+    {
+      "id": "dashboard-hero",
+      "description": "Modern Laboratory",
+      "imageUrl": "https://picsum.photos/seed/lab1/1200/400",
+      "imageHint": "pharmaceutical lab"
+    }
+  ]
+}
